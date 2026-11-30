@@ -1,12 +1,11 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>webrat - login</title><link rel="stylesheet" href="/static/style.css"></head>
-<body class="login-body">
-  <form class="login-card" method="post" action="/login">
-    <h1>WEBRAT</h1><p class="sub">restricted access</p>
-    <input name="username" placeholder="username" autocomplete="off" autofocus>
-    <input name="password" type="password" placeholder="password">
-    <button type="submit">Login</button>
-    {% if error %}<p class="err">credenciales invalidas</p>{% endif %}
-  </form>
-</body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>webrat — login</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body style="display:grid;place-items:center;height:100vh">
+<form method="post" action="/login" style="width:300px">
+  <div class="brand" style="text-align:center;font-size:26px;margin-bottom:14px">◈</div>
+  <input class="in" name="username" placeholder="usuario" style="width:100%;margin-bottom:8px" autofocus>
+  <input class="in" name="password" type="password" placeholder="contraseña" style="width:100%;margin-bottom:10px">
+  <button class="btn acc" style="width:100%">entrar</button>
+  {% if error %}<p class="hint" style="color:var(--red);margin-top:8px">credenciales inválidas</p>{% endif %}
+</form></body></html>

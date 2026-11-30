@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>webrat - sessions</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo">&#9672;</div><a class="ico active">&#9636;</a><a class="ico">&#9638;</a>
+    <div class="spacer"></div><a class="ico" href="/logout">&#9211;</a>
+  </aside>
+  <main class="content">
+    <header class="topbar"><h1>Your subs</h1><span class="count">{{ sessions|length }} online</span></header>
+    <div class="card">
+      <table class="grid">
+        <thead><tr><th>host</th><th>user</th><th>os</th><th>ip</th><th>last seen</th></tr></thead>
+        <tbody>
+        {% for s in sessions %}
+          <tr onclick="location='/panel/{{ s.id }}'">
+            <td class="hl">{{ s.hostname or 'unknown' }}</td><td>{{ s.username }}</td>
+            <td>{{ s.os_name }}</td><td>{{ s.ip }}</td>
+            <td>{{ s.last_seen.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="empty">no sessions yet - run an agent</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body></html>

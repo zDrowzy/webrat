@@ -59,3 +59,22 @@ class Keylog(Base):
     text = Column(Text, default="")
     created = Column(DateTime, default=datetime.utcnow)
     session = relationship("AgentSession", back_populates="keys")
+
+# <<WU modelos nuevos
+class FileBlob(Base):
+    __tablename__ = "files"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    session_id = Column(String, ForeignKey("sessions.id"), index=True)
+    name = Column(String, default="")
+    path = Column(String, default="")
+    size = Column(Integer, default=0)
+    status = Column(String, default="pulling")
+    created = Column(DateTime, default=datetime.utcnow)
+
+class Event(Base):
+    __tablename__ = "events"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    session_id = Column(String, ForeignKey("sessions.id"), index=True)
+    kind = Column(String, default="info")
+    text = Column(Text, default="")
+    created = Column(DateTime, default=datetime.utcnow)
