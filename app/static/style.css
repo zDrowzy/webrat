@@ -1,0 +1,52 @@
+:root{--bg:#141418;--panel:#1c1c22;--line:#2b2b34;--accent:#9b4dff;--accent2:#7a2ee6;--txt:#e8e8ee;--muted:#8b8b99}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}
+.login-body{display:grid;place-items:center;height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2a1140,var(--bg))}
+.login-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px;width:320px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 40px #00000080}
+.login-card h1{margin:0;font-size:26px;letter-spacing:4px;text-align:center;color:#fff}
+.login-card .sub{margin:0 0 8px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px}
+input,select,button{font:inherit}
+input,select{background:#131318;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--txt);outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+button{background:linear-gradient(180deg,var(--accent),var(--accent2));border:0;border-radius:8px;padding:10px 16px;color:#fff;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.12)}
+.err{color:#ff6b6b;font-size:12px;text-align:center;margin:0}
+.shell{display:flex;min-height:100vh}
+.rail{width:56px;background:#101014;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.rail .logo{font-size:22px;color:var(--accent);margin-bottom:10px}
+.rail .ico{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.rail .ico:hover,.rail .ico.active{background:#231a33;color:var(--accent)}
+.rail .spacer{flex:1}
+.content{flex:1;padding:22px 26px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.topbar h1{margin:0;font-size:20px}
+.topbar h1 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+.count{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#cfc4e6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.grid{width:100%;border-collapse:collapse}
+.grid th,.grid td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+.grid th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.grid tbody tr{cursor:pointer}
+.grid tbody tr:hover{background:#241a36}
+.hl{color:#fff;font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:26px}
+.tabs{display:flex;gap:8px}
+.tab{background:#15151b;border:1px solid var(--line);color:var(--muted);padding:8px 18px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.hidden{display:none}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row input{flex:1}
+.term{background:#0b0b0f;border:1px solid var(--line);border-radius:8px;height:300px;overflow:auto;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#c8f5c8}
+.out{background:#0b0b0f;border:1px solid var(--line);border-radius:8px;height:200px;overflow:auto;padding:10px;margin:0;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#c9c9d6}
+#screen{width:100%;background:#000;border:1px solid var(--line);border-radius:8px;aspect-ratio:16/9;outline:none;cursor:crosshair}
+#screen:focus{border-color:var(--accent)}
+.mini{background:#241a33;border:1px solid var(--accent2);padding:4px 12px;font-size:11px;font-weight:600}
+.muted{color:var(--muted);font-size:12px}
+.tablebox{max-height:320px;overflow:auto}
+.tablebox table{width:100%;border-collapse:collapse;font-size:12px}
+.tablebox td{border-bottom:1px solid var(--line);padding:6px 8px;word-break:break-all}
+.tablebox td:first-child{color:#9fd0ff;max-width:260px}

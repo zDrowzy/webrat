@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: webrat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: OP_USER
+        value: op_9c4f1a7b
+      - key: OP_PASS
+        value: Nq7vR2mZ-pL4xTb9Wk3Y
+      - key: AGENT_TOKEN
+        value: aT7f3c9e1b5d8f2a4c6e9b1d3f5a7c8e9b0d2f4a6c8e0b1d
+      - key: SECRET_KEY
+        generateValue: true
